@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fişler">
+<meta name="theme-color" content="#f2f2f7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.anthropic.com; form-action 'none'; base-uri 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="simge-180.png">
+<title>Fişler</title>
+<style>
+  :root { --yazi:#1c2321; --soluk:#5f6b67; --zemin:#f2f2f7; --kart:#fff; --cizgi:#dcdce1; --ana:#17624a; --uyari:#8a5200; --uyari-z:#fff3dc }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent }
+  body { margin:0; font:17px/1.4 -apple-system,system-ui,sans-serif; color:var(--yazi); background:var(--zemin); -webkit-text-size-adjust:100% }
+  main { max-width:720px; margin:0 auto; padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 110px) }
+  header { display:flex; justify-content:space-between; align-items:center; gap:12px }
+  h1 { font-size:32px; letter-spacing:-.4px; margin:0 }
+  button,.dugme { font:inherit; font-weight:600; border:0; border-radius:12px; background:#e6ebe9; color:var(--ana); padding:10px 16px; min-height:46px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center }
+  button:active,.dugme:active { opacity:.6 }
+  .cubuk { position:fixed; inset:auto 0 0; padding:10px 16px calc(env(safe-area-inset-bottom) + 10px); background:rgba(242,242,247,.86); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); border-top:1px solid var(--cizgi) }
+  .cek { max-width:688px; width:100%; margin:0 auto; display:flex; min-height:56px; font-size:18px; border-radius:16px; background:var(--ana); color:#fff }
+  .cek:focus-within { outline:3px solid #8fc4b1 }
+  .cek.mesgul { opacity:.55; pointer-events:none }
+  input[type=file] { position:absolute; opacity:0; width:1px; height:1px }
+  #durum { min-height:24px; margin:10px 0; font-size:15px; color:var(--soluk) } #durum.hata { color:#a32020 }
+  .kart { background:var(--kart); border-radius:16px; padding:14px; margin-bottom:12px }
+  .kart.bak { box-shadow:inset 0 0 0 1.5px #d99a2b }
+  .ust { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px }
+  .ust button { min-height:36px; padding:4px 12px; font-size:15px }
+  .uyari { background:var(--uyari-z); color:var(--uyari); border-radius:10px; padding:8px 10px; margin:0 0 10px; font-size:15px }
+  .alanlar { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+  label { font-size:13px; color:var(--soluk); display:block; min-width:0 }
+  input,select { font:inherit; font-size:16px; color:var(--yazi); width:100%; min-width:0; height:44px; padding:8px 10px; margin-top:2px; border:0; border-radius:10px; background:var(--zemin); -webkit-appearance:none; appearance:none; text-align:left }
+  input::-webkit-date-and-time-value { text-align:left }
+  header input { width:auto; min-width:130px; margin:0; background:#e6ebe9 }
+  @supports (-webkit-touch-callout:none) { #ay.bos::before { content:'Tüm aylar' } }  /* iPhone boş ayı bomboş kutu gösterir */
+  #ayar { width:min(100vw,460px); height:fit-content; max-height:100dvh; margin:auto; padding:22px 18px; background:var(--kart); border-radius:20px }
+  #ayar::backdrop { background:rgba(0,0,0,.4) } #ayar h2 { margin:0 0 6px } #ayar p { margin:0 0 14px; font-size:15px; color:var(--soluk) }
+  #ayar label { margin-bottom:12px } #ayar button { position:static } #ayar .ana { background:var(--ana); color:#fff }
+  .bilgi { background:#e3efe9; border-radius:16px; padding:14px; margin:12px 0 0; font-size:15px }
+  .yazi { background:none; padding:10px 0; font-weight:400 } .yazi.sil { color:#a32020 }
+  .son { display:flex; justify-content:space-between }
+  [hidden] { display:none !important }
+  .alt { display:flex; gap:8px; margin-top:12px } .alt .sil { margin-left:auto; color:#a32020; background:#f9e9e9 }
+  .toplam { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:12px 0 16px; background:var(--kart); border-radius:16px; padding:14px }
+  .toplam span { font-size:15px; color:var(--soluk) } .toplam strong { font-size:24px; font-variant-numeric:tabular-nums }
+  dialog { border:0; padding:0; margin:0; width:100vw; height:100dvh; max-width:none; max-height:none; background:#000; overflow:auto }
+  dialog img { display:block; width:100%; min-height:100%; object-fit:contain }
+  dialog button { position:fixed; right:16px; top:calc(env(safe-area-inset-top) + 12px); background:#fff }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Fişler</h1><input type="month" id="ay" aria-label="Ay"></header>
+  <div class="bilgi" id="kur" hidden>Uygulama gibi kullanmak için Safari’de <b>Paylaş → Ana Ekrana Ekle</b> de, sonra simgeden aç. Fişler ve ayarlar simgeden açılan uygulamada ayrı tutulur.</div>
+  <div id="durum" role="status">Bir fotoğrafta birden fazla fiş olabilir.</div>
+  <div class="toplam"><div><span id="adet"></span><br><strong id="toplam"></strong></div><button id="excel">Excel</button></div>
+  <div id="liste"></div>
+  <div class="son"><button class="yazi" id="ayarAc">Ayarlar</button><button class="yazi sil" id="temizle">Listeyi temizle</button></div>
+</main>
+<div class="cubuk"><label class="dugme cek" id="cek">Fiş ekle<input type="file" id="dosya" accept="image/*" multiple></label></div>
+<dialog id="foto"><img alt="Fiş fotoğrafı"><button type="button">Kapat</button></dialog>
+<dialog id="ayar"><form method="dialog">
+  <h2>Ayarlar</h2>
+  <p>Hepsi yalnız bu telefonda durur.</p>
+  <label>Claude API anahtarı<input type="password" name="anahtar" autocomplete="off" placeholder="sk-ant-…"></label>
+  <label>Ad (Excel’de NAME)<input name="ad" autocomplete="off"></label>
+  <label>Bölüm (DEPT.)<input name="bolum" autocomplete="off"></label>
+  <label>Masraf merkezi (COST CENTER)<input name="masraf_merkezi" autocomplete="off"></label>
+  <div class="alt"><button class="ana">Kaydet</button></div>
+</form></dialog>
+<script type="module" src="uygulama.js"></script>
+</body>
+</html>
