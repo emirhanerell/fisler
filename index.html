@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fişler">
 <meta name="theme-color" content="#f2f2f7">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.anthropic.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.anthropic.com; form-action 'none'; base-uri 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="simge-180.png">
 <title>Fişler</title>
@@ -40,6 +40,7 @@
   #ayar { width:min(100vw,460px); height:fit-content; max-height:100dvh; margin:auto; padding:22px 18px; background:var(--kart); border-radius:20px }
   #ayar::backdrop { background:rgba(0,0,0,.4) } #ayar h2 { margin:0 0 6px } #ayar p { margin:0 0 14px; font-size:15px; color:var(--soluk) }
   #ayar label { margin-bottom:12px } #ayar button { position:static } #ayar .ana { background:var(--ana); color:#fff }
+  details { font-size:15px; color:var(--soluk) } summary { padding:8px 0 } .kutu { display:flex; align-items:center; gap:10px; font-size:15px } .kutu input { width:22px; height:22px; margin:0; -webkit-appearance:auto; appearance:auto }
   .bilgi { background:#e3efe9; border-radius:16px; padding:14px; margin:12px 0 0; font-size:15px }
   .yazi { background:none; padding:10px 0; font-weight:400 } .yazi.sil { color:#a32020 }
   .son { display:flex; justify-content:space-between }
@@ -65,11 +66,15 @@
 <dialog id="foto"><img alt="Fiş fotoğrafı"><button type="button">Kapat</button></dialog>
 <dialog id="ayar"><form method="dialog">
   <h2>Ayarlar</h2>
-  <p>Hepsi yalnız bu telefonda durur.</p>
-  <label>Claude API anahtarı<input type="password" name="anahtar" autocomplete="off" placeholder="sk-ant-…"></label>
+  <p>Excel’in başına yazılır, boş da kalabilir. Fişler ve fotoğraflar bu telefondan çıkmaz.</p>
   <label>Ad (Excel’de NAME)<input name="ad" autocomplete="off"></label>
   <label>Bölüm (DEPT.)<input name="bolum" autocomplete="off"></label>
   <label>Masraf merkezi (COST CENTER)<input name="masraf_merkezi" autocomplete="off"></label>
+  <details><summary>Claude ile oku (ücretli)</summary>
+    <label class="kutu"><input type="checkbox" name="claude">Claude okusun</label>
+    <label>API anahtarı<input type="password" name="anahtar" autocomplete="off" placeholder="sk-ant-…"></label>
+    <p>Açarsan fotoğraf okunmak için Anthropic’e gider ve okuma başına ücret yazar.</p>
+  </details>
   <div class="alt"><button class="ana">Kaydet</button></div>
 </form></dialog>
 <script type="module" src="uygulama.js"></script>

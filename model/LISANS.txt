@@ -1,0 +1,7 @@
+bul-v5.ort, tani-latin-v5.onnx, harfler-latin-v5.txt
+  PaddleOCR PP-OCRv5 (PP-OCRv5_mobile_det, latin_PP-OCRv5_mobile_rec), (c) PaddlePaddle Authors, Apache License 2.0
+  https://github.com/PaddlePaddle/PaddleOCR
+  ONNX/ORT dönüşümü: https://huggingface.co/snowfluke/ppu-paddle-ocr-models (Apache License 2.0). Dosyalar değiştirilmedi, yalnız adları kısaltıldı.
+  Lisans metni: https://www.apache.org/licenses/LICENSE-2.0
+ort-*.wasm
+  ONNX Runtime Web, (c) Microsoft Corporation, MIT License, https://github.com/microsoft/onnxruntime
