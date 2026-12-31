@@ -2,7 +2,7 @@
 const DEPO = 'fisler-sayfa';
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(DEPO).then(c => c.addAll(['./', 'uygulama.js', 'isci.js', 'manifest.webmanifest', 'simge-180.png'])));
+  e.waitUntil(caches.open(DEPO).then(c => c.addAll(['./', 'uygulama.js', 'isci.js', 'manifest.webmanifest', 'simge-180.png', 'figtree-latin.woff2', 'figtree-latin-ext.woff2'])));
 });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
